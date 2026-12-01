@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Kanit:wght@600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../assets/site.css?v=20261127d">
+<link rel="stylesheet" href="../assets/site.css?v=20261201a">
 <style>
 /* Layout: drafting workbench — settings rail left, plan + 3D centre, BOQ sheet below; brand deep red / brown / charcoal on cool grey */
 :root{
@@ -66,6 +66,7 @@ legend{font-family:var(--display);font-weight:500;font-size:14px;padding:0 6px}
 .key{display:inline-flex;align-items:center;gap:6px}
 .cutw{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center}.cutw[hidden]{display:none}.cutw .key{display:inline-flex;align-items:center;gap:6px}.cuthint{font-size:13px;color:var(--muted)}
 .axm{display:flex;background:var(--sunk);border-radius:999px;padding:3px;gap:2px;margin:0 0 8px}.axm button{flex:1;font:inherit;font-size:13px;font-weight:600;border:0;background:none;color:var(--muted);padding:5px 6px;border-radius:999px;cursor:pointer}.axm button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}.axm button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.slabk{display:flex;gap:8px;align-items:center;margin:4px 0 8px;font-size:14px}.slabk input{accent-color:var(--accent);width:16px;height:16px}
 .layers .key{color:var(--ink);font-size:14px;cursor:pointer}
 .layers input{accent-color:var(--accent);width:16px;height:16px}
 .sw{width:14px;height:10px;border-radius:2px;display:inline-block;border:1px solid var(--line)}
@@ -199,7 +200,7 @@ details.sec{border:1px solid var(--line);border-radius:14px;box-shadow:none}
 .wrap{gap:24px}
 header .eyebrow{width:max-content;max-width:100%}
 </style>
-<link rel="stylesheet" href="../assets/app.css?v=20261127d">
+<link rel="stylesheet" href="../assets/app.css?v=20261201a">
 </head>
 <body>
 <div class="wrap">
@@ -233,6 +234,7 @@ header .eyebrow{width:max-content;max-width:100%}
         <div class="lst" id="lsY"></div><button class="add" type="button" id="addY">+ เพิ่มช่วง</button></div></details>
       <details class="sec" open><summary>แกน Z · ความสูงแต่ละชั้น<span class="sumv" id="sumZ"></span></summary><div class="in">
         <div class="f"><label for="base">ระดับพื้นชั้น 1 จากถนน (ม.)</label><input type="number" id="base" value="0.50" step="0.05" min="0" max="2"></div>
+        <label class="key slabk"><input type="checkbox" id="hasSlab" checked> มีพื้นและฝ้าทุกชั้น</label>
         <div class="lh g-z" style="display:grid"><span>ชั้น</span><span>สูงชั้น (ม.)</span><span>พื้นหนา (ม.)</span><span style="text-align:right">ระดับพื้น</span><span></span></div>
         <div class="lst" id="lsZ"></div><button class="add" type="button" id="addZ">+ เพิ่มชั้น</button>
         <span class="hint">ชั้นใหม่คัดลอกผนัง ประตู หน้าต่าง เสา คาน จากชั้นบนสุดเดิม · พื้นชั้น 1 คือพื้นวางบนดิน</span></div></details>
@@ -257,7 +259,7 @@ header .eyebrow{width:max-content;max-width:100%}
         <div class="lst" id="tyW"></div><button class="add" type="button" data-add="W">+ เพิ่มชนิดหน้าต่าง</button></div></details>
       <details class="sec" open><summary>หลังคาและโครงหลังคา<span class="sumv" id="sumR"></span></summary><div class="in">
         <div class="two">
-          <div class="f"><label for="rshape">รูปทรง</label><select id="rshape"><option value="hip">ปั้นหยา</option><option value="gable">จั่ว</option><option value="shed">เพิงหมาแหงน</option></select></div>
+          <div class="f"><label for="rshape">รูปทรง</label><select id="rshape"><option value="hip">ปั้นหยา</option><option value="gable">จั่ว</option><option value="shed">เพิงหมาแหงน</option><option value="none">ไม่มีหลังคา</option></select></div>
           <div class="f"><label for="rdir">แนวสันหลังคา</label><select id="rdir"><option value="x">ขนานแกน X (A→)</option><option value="y">ขนานแกน Y (1→)</option></select></div>
         </div>
         <div class="two">
@@ -368,7 +370,7 @@ header .eyebrow{width:max-content;max-width:100%}
     <a href="../en/" hreflang="en" lang="en" style="justify-self:center;margin-top:6px">English</a>
   </div>
 </div><!--/menu-->
-<script src="../assets/site.js?v=20261127d" defer></script>
+<script src="../assets/site.js?v=20261201a" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
@@ -442,7 +444,7 @@ const tget = (k, id) => TY[k].find(t => t.id === id) || null;
 const tdesc = (k, t) => k === 'C' ? `${f2(t.b)}×${f2(t.d)}` : k === 'F' ? `${f2(t.B)}×${f2(t.L)}×${f2(t.t)} · เข็ม ${t.p}` : (k === 'B' || k === 'G') ? `${f2(t.b)}×${f2(t.h)}` : k === 'D' ? `${f2(t.w)}×${f2(t.h)}` : `${f2(t.w)}×${f2(t.h)} ขอบล่าง ${f2(t.s)}`;
 
 // ================= model =================
-const G = { xs: [4, 4, 3.5], ys: [4, 4], lv: [{ h: 3.0, t: 0.10 }] };
+const G = { xs: [4, 4, 3.5], ys: [4, 4], lv: [{ h: 3.0, t: 0.10 }], slab: true };
 const newFloor = () => ({ walls: new Set(), bath: new Set(), open: new Map(), col: new Map(), beam: new Map(), mep: new Map(), ele: new Map() });
 const FL = [newFloor()];
 const FD = { fnd: new Map(), gb: new Map(), meter: null, sep: null, db: null };
@@ -468,7 +470,7 @@ function segs(){
   for (let i = 0; i <= nx(); i++) for (let j = 0; j < ny(); j++) o.push({ k: `v:${i}:${j}`, hz: false, i, j, L: G.ys[j], ext: i === 0 || i === nx(), a: [i, j], b: [i, j + 1] });
   return o;
 }
-const look = (map, key, k) => { const v = map.get(key); if (v === 'none') return null; return (v && tget(k, v)) || TY[k][0]; };
+const look = (map, key, k) => { const v = map.get(key); if (v === 'none') return null; if (!v && G.blank) return null; return (v && tget(k, v)) || TY[k][0]; };
 const colAt = (f, i, j) => FL[f] ? look(FL[f].col, `p:${i}:${j}`, 'C') : null;
 const fndAt = (i, j) => look(FD.fnd, `p:${i}:${j}`, 'F');
 const beamAt = (f, k) => look(FL[f].beam, k, 'B');
@@ -569,6 +571,7 @@ function axisSums(){
 function inRange(el){ const v = parseFloat(el.value), lo = +el.min, hi = +el.max; const ok = isFinite(v) && v >= lo && v <= hi; el.classList.toggle('bad', !ok); el.title = ok ? '' : `ใส่ค่า ${lo}–${hi}`; return ok ? v : null; }
 document.addEventListener('input', e => {
   const t = e.target; if (!t.closest || t.closest('.sitebar,.menu,.a-top,.v3bar') || !(t.closest('.main') || t.closest('#app'))) return;
+  if (t.id === 'hasSlab'){ G.slab = t.checked; update(); return; }
   if (t.dataset.ord){ const ax = t.dataset.ord, arr = ax === 'x' ? G.xs : G.ys, i = +t.dataset.i, P = cum(arr), v = inRange(t);
     if (v !== null){ const d = v - P[i]; arr[i - 1] = +(arr[i - 1] + d).toFixed(3); if (i < arr.length) arr[i] = +(arr[i] - d).toFixed(3); axisSums(); update(); } return; }
   if (t.dataset.ax){ const v = inRange(t); if (v !== null){ (t.dataset.ax === 'x' ? G.xs : G.ys)[+t.dataset.i] = v; axisSums(); update(); } return; }
@@ -651,7 +654,7 @@ $('rf').addEventListener('change', () => {
 // ---------- roof geometry & framing quantities
 function RF(){
   const X = cum(G.xs), Y = cum(G.ys), W = X[X.length - 1], D = Y[Y.length - 1];
-  const shape = $('rshape').value, dir = $('rdir').value, deg = Math.min(60, Math.max(3, +$('rpitch').value || 30)), th = deg * Math.PI / 180;
+  const NONE = $('rshape').value === 'none', shape = NONE ? 'hip' : $('rshape').value, dir = $('rdir').value, deg = Math.min(60, Math.max(3, +$('rpitch').value || 30)), th = deg * Math.PI / 180;
   const o = Math.min(2, Math.max(0, +$('rover').value || 0)), tan = Math.tan(th), cos = Math.cos(th);
   const Wo = W + 2 * o, Do = D + 2 * o;
   const along = dir === 'x' ? Wo : Do, across = dir === 'x' ? Do : Wo, inB = dir === 'x' ? D : W;
@@ -695,6 +698,7 @@ function RF(){
     else { [0, D].forEach(y => inf.push([[0, y, 0], [W, y, 0], [0, y, rh]])); inf.push([[0, 0, 0], [0, D, 0], [0, D, rh], [0, 0, rh]]); } }
   const infA = shape === 'gable' ? inA * rh : shape === 'shed' ? inA * rh + (dir === 'x' ? W : D) * rh : 0;
   const kg = (Lraf * kgm(tR) + Lpur * kgm(tP) + (Lridge + Lhip + Lpost + Lsb) * kgm(tK)) * 1.05;
+  if (NONE) return { W, D, o: 0, Wo: W, Do: D, shape: 'none', dir, deg: 0, th: 0, tan: 0, cos: 1, rh: 0, area: 0, Lraf: 0, Lpur: 0, Lridge: 0, Lhip: 0, Leave: 0, Lbarge: 0, Lsingle: 0, kg: 0, tR, tP, tK, spR, spP, soffit: 0, hRel: () => 0, posts: [], sb: [], Lpost: 0, Lsb: 0, span: 0, inf: [], infA: 0 };
   return { W, D, o, Wo, Do, shape, dir, deg, th, tan, cos, rh, area, Lraf, Lpur, Lridge, Lhip, Leave, Lbarge, Lsingle, kg, tR, tP, tK, spR, spP, soffit: Wo * Do - W * D, hRel, posts, sb, Lpost, Lsb, span, inf, infA };
 }
 
@@ -841,7 +845,7 @@ function drawPlan(){
   let s = '';
   for (let i = 0; i < nx(); i++) for (let j = 0; j < ny(); j++){
     const k = `b:${i}:${j}`, bth = !fnd && F.bath.has(k), showB = bth && Dd !== 'str', ar = fmt(G.xs[i] * G.ys[j], 1) + ' ตร.ม.';
-    s += `<rect class="bay" data-k="${k}" ${Dd === 'str' ? 'pointer-events="none"' : ''} x="${px(X[i])}" y="${py(Y[j])}" width="${G.xs[i] * S}" height="${G.ys[j] * S}" fill="${showB ? 'var(--bath)' : 'var(--bay)'}"/>` + (Dd === 'str' && !fnd ? `<rect pointer-events="none" x="${px(X[i]) + 3}" y="${py(Y[j]) + 3}" width="${G.xs[i] * S - 6}" height="${G.ys[j] * S - 6}" fill="${WB ? 'var(--wb-slab)' : 'var(--c-slab)'}" fill-opacity="${WB ? 1 : .35}"/>` : '');
+    s += `<rect class="bay" data-k="${k}" ${Dd === 'str' ? 'pointer-events="none"' : ''} x="${px(X[i])}" y="${py(Y[j])}" width="${G.xs[i] * S}" height="${G.ys[j] * S}" fill="${showB ? 'var(--bath)' : 'var(--bay)'}"/>` + (Dd === 'str' && !fnd && G.slab !== false ? `<rect pointer-events="none" x="${px(X[i]) + 3}" y="${py(Y[j]) + 3}" width="${G.xs[i] * S - 6}" height="${G.ys[j] * S - 6}" fill="${WB ? 'var(--wb-slab)' : 'var(--c-slab)'}" fill-opacity="${WB ? 1 : .35}"/>` : '');
     if (sys) s += `<text pointer-events="none" x="${px(X[i]) + 5}" y="${py(Y[j]) + 12}" style="fill:var(--muted);font-size:9.5px">${bth ? 'ห้องน้ำ' : ar}</text>`;
     else s += `<text pointer-events="none" x="${px(X[i] + G.xs[i] / 2)}" y="${py(Y[j] + G.ys[j] / 2) + 4}" text-anchor="middle"${showB ? ' style="fill:var(--brown)"' : Dd === 'str' ? ' style="fill:var(--muted)"' : ''}>${showB ? 'ห้องน้ำ' : ar}</text>`;
   }
@@ -992,15 +996,15 @@ function compute(){
     if (FL[0].walls.has(s.k) && !g) warns.push(`ผนังชั้น 1 แนว ${segName(s)} ไม่มีคานคอดินรองรับ`);
   });
   Object.entries(beamWarn).forEach(([id, L]) => { const t = tget('B', id); warns.push(`คาน ${id} ลึก ${f2(t.h)} ม. น้อยกว่า L/12 สำหรับช่วง ${f2(L)} ม. (ควร ≥ ${f2(L / 12)} ม.)`); });
-  { const r0 = RF(), tile = $('rf').value === 'tile';
+  if (RF().shape !== 'none') { const r0 = RF(), tile = $('rf').value === 'tile';
     if (tile && r0.deg < 17) warns.push(`หลังคากระเบื้องคอนกรีตลาดชัน ${r0.deg}° ต่ำกว่าค่าทั่วไป (ประมาณ 17° ขึ้นไป) ควรตรวจกับผู้ผลิต`);
     if (!tile && r0.deg < 5) warns.push(`หลังคาเมทัลชีทลาดชัน ${r0.deg}° ต่ำมาก เสี่ยงน้ำรั่ว (ควร 5° ขึ้นไป)`);
     if (r0.spR > 1.5) warns.push(`ระยะจันทัน ${f2(r0.spR)} ม. ห่างเกินทั่วไป ควรตรวจหน้าตัดแป/ระแนง`);
     const lim = r0.tR.H / 1000 * 35; if (r0.span > lim) warns.push(`จันทัน ${sname(r0.tR)} ช่วงระหว่างที่รองรับยาว ${f2(r0.span)} ม. (เกิน ~${f2(lim)} ม.) ควรเพิ่มหน้าตัด เพิ่มกริด หรือใส่ค้ำยัน`); }
-  const vSOG = A * G.lv[0].t, vSL = G.lv.slice(1).reduce((a, l) => a + A * l.t, 0);
-  const formA = fF + fPed + fCol + fGB + fB + 2 * (W + D) * G.lv[0].t + (n - 1) * A;
-  const sandV = sandF + Lgb * 0.2 * 0.05 + A * 0.05;
-  const fill = Math.max(0, exc - vF - vPed * ped / pedH - leanV - sandF - vGB * 0.5) + A * Math.max(0, base - G.lv[0].t - 0.05) * 1.2;
+  const AS = G.slab === false ? 0 : A, vSOG = AS * G.lv[0].t, vSL = G.lv.slice(1).reduce((a, l) => a + AS * l.t, 0);
+  const formA = fF + fPed + fCol + fGB + fB + (AS ? 2 * (W + D) * G.lv[0].t : 0) + (n - 1) * AS;
+  const sandV = sandF + Lgb * 0.2 * 0.05 + AS * 0.05;
+  const fill = Math.max(0, exc - vF - vPed * ped / pedH - leanV - sandF - vGB * 0.5) + AS * Math.max(0, base - G.lv[0].t - 0.05) * 1.2;
   const kg = { DB12: vF * 50 + vGB * 110 * 0.8, DB16: (vPed + vCol) * 160 * 0.85 + vB * 130 * 0.8, RB6: (vPed + vCol) * 160 * 0.15 + vB * 130 * 0.2 + vGB * 110 * 0.2, RB9: vSOG * 40 + vSL * 80 };
   const steel = Object.values(kg).reduce((a, b) => a + b, 0) * 1.07;
   let wallA = 0, extA = 0, lintel = 0, baths = 0, wtile = 0;
@@ -1032,7 +1036,7 @@ function compute(){
     ['ก', 'งานเหล็กเสริม', [[R_('RB6'), kg.RB6 * 1.07], [R_('RB9'), kg.RB9 * 1.07], [R_('DB12'), kg.DB12 * 1.07], [R_('DB16'), kg.DB16 * 1.07], [R_('tie'), steel / 1000 * 20]]],
     ['ก', 'งานโครงหลังคาเหล็ก', [[R_('rsteel'), rf.kg]]],
     ['ข', 'งานผนัง', [[R_($('wm').value), wallA], [R_('lintel'), lintel], [R_('plaster'), wallA * 2]]],
-    ['ข', 'งานพื้นและฝ้า', [[R_('ftile'), floorA * 1.05], [R_('wtile'), wtile * 1.05], [R_('ceil'), floorA]]],
+    ['ข', 'งานพื้นและฝ้า', [[R_('ftile'), AS * n * 1.05], [R_('wtile'), wtile * 1.05], [R_('ceil'), AS * n]]],
     ['ข', 'งานมุงหลังคาและเชิงชาย', [[R_($('rf').value === 'metal' ? 'rmetal' : 'rtile'), rf.area * 1.05], [R_($('rf').value === 'metal' ? 'ridgeM' : 'ridgeT'), rf.Lridge + rf.Lhip], [R_('insul'), rf.area], [R_('fascia'), rf.Leave + rf.Lbarge], [R_('soffit'), rf.soffit], [R_('gutter'), rf.Leave]].concat(rf.infA > 0 ? [[R_('ginf'), rf.infA]] : [])],
     ['ข', 'งานสี', [[R_('pin'), intA * 2 + extA], [R_('pout'), extA]]],
     ['ข', 'งานประตูหน้าต่าง', doorRows.concat(winRows)],
@@ -1153,19 +1157,19 @@ function build3D(){
       s.hz ? add(m, s.L, gb.h, gb.b, X[s.i] + s.L / 2, -gb.h / 2, Y[s.j]) : add(m, gb.b, gb.h, s.L, X[s.i], -gb.h / 2, Y[s.j] + s.L / 2); });
   }
   if (Ly.str){
-    add(mConc, W, G.lv[0].t, D, W / 2, -G.lv[0].t / 2, D / 2);
+    if (G.slab !== false) add(mConc, W, G.lv[0].t, D, W / 2, -G.lv[0].t / 2, D / 2);
     for (let f = 0; f < n; f++){
       const z0 = Z[f], h = G.lv[f].h;
       for (let i = 0; i <= nx(); i++) for (let j = 0; j <= ny(); j++){ const c = colAt(f, i, j); if (c) add(mCol, c.b, h, c.d, X[i], z0 + h / 2, Y[j]); }
       S.forEach(s => { const bm = beamAt(f, s.k); if (!bm) return; const m = mOf('B' + bm.id, () => new THREE.MeshLambertMaterial({ color: palB[idx('B', bm.id) % 5] })), y = z0 + h - bm.h / 2;
         s.hz ? add(m, s.L, bm.h, bm.b, X[s.i] + s.L / 2, y, Y[s.j]) : add(m, bm.b, bm.h, s.L, X[s.i], y, Y[s.j] + s.L / 2); });
-      if (f < n - 1) add(mConc, W, G.lv[f + 1].t, D, W / 2, z0 + h + G.lv[f + 1].t / 2, D / 2);
+      if (f < n - 1 && G.slab !== false) add(mConc, W, G.lv[f + 1].t, D, W / 2, z0 + h + G.lv[f + 1].t / 2, D / 2);
     }
   }
   if (Ly.arc){
     for (let f = 0; f < n; f++){
       const z0 = Z[f], h = G.lv[f].h, zf = z0 + (f ? G.lv[f].t : 0);
-      add(mFloor, W - 0.02, 0.02, D - 0.02, W / 2, zf + 0.01, D / 2);
+      if (G.slab !== false) add(mFloor, W - 0.02, 0.02, D - 0.02, W / 2, zf + 0.01, D / 2);
       FL[f].bath.forEach(k => { const [, i, j] = k.split(':').map(Number); if (i < nx() && j < ny()) add(mBath, G.xs[i] - 0.2, 0.025, G.ys[j] - 0.2, X[i] + G.xs[i] / 2, zf + 0.02, Y[j] + G.ys[j] / 2); });
       S.forEach(s => {
         if (!FL[f].walls.has(s.k)) return;
@@ -1239,6 +1243,7 @@ function build3D(){
       const k1 = L(c1, p1), k2 = L(c2, p2), k3 = L(c3, p2), k4 = L(c4, p1); [[k1, k2], [k2, k3], [k3, k4], [k4, k1]].forEach(([a, b]) => frame.push(['P', sw2(a), sw2(b)])); }
   }
   const P3 = p => [p[0] - W / 2, zr + p[2], p[1] - D / 2]; let mCeil = null, mRoof = null;
+  if (rf.shape === 'none'){ tri.length = 0; frame = []; }
   if (Ly.arc && rf.inf.length){
     const t2 = []; rf.inf.forEach(pl => { const v = pl.map(P3); t2.push(...v[0], ...v[1], ...v[2]); if (v[3]) t2.push(...v[0], ...v[2], ...v[3]); });
     const g2 = new THREE.BufferGeometry(); g2.setAttribute('position', new THREE.Float32BufferAttribute(t2, 3)); g2.computeVertexNormals();
@@ -1411,7 +1416,7 @@ function drawElev(){
         sp.forEach((v, i) => { const bm = beamAt(f, segK(i, fi)); if (bm) t += RC(U(P[i]), U(P[i + 1]), z1 - bm.h, z1, `fill="var(--accent)" fill-opacity="${0.55 * op}"`); });
       }
     } else {
-      t += RC(0, Len, 0, base, `fill="var(--facade2)" fill-opacity="${op}" stroke="${ink}" stroke-width=".6" ${so}`);
+      if (G.slab !== false) t += RC(0, Len, 0, base, `fill="var(--facade2)" fill-opacity="${op}" stroke="${ink}" stroke-width=".6" ${so}`);
       for (let f = 0; f < n; f++){ const z0 = Zs[f + 1], z1 = Zs[f + 2];
         sp.forEach((v, i) => { const sg = SG[segK(i, fi)]; if (!sg) return; const u0 = U(P[i]), u1 = U(P[i + 1]), bm = beamAt(f, sg.k);
           if (FL[f].walls.has(sg.k)){
@@ -1442,7 +1447,7 @@ function drawElev(){
   const postsAlong = filt => { const hx = {}; rf.posts.forEach(pp => { if (!filt(pp)) return; const k = (a === 'x' ? pp.x : pp.y).toFixed(3); hx[k] = Math.max(hx[k] || 0, pp.h); });
     return Object.entries(hx).map(([u, h]) => `<line x1="${px(U(+u))}" y1="${pz(topCol)}" x2="${px(U(+u))}" y2="${pz(topCol + h)}" stroke="#2f6b5a" stroke-width="2.5" ${cut ? 'stroke-opacity=".55"' : ''}/>`).join(''); };
   if (cut){
-    s += poly(roofPts(), `fill="var(--grid)" fill-opacity=".18" stroke="${ink}" stroke-width=".6" stroke-opacity=".5"`);
+    if (rf.shape !== 'none') s += poly(roofPts(), `fill="var(--grid)" fill-opacity=".18" stroke="${ink}" stroke-width=".6" stroke-opacity=".5"`);
     s += facade(face, strM ? 'str' : 'arc', true);
     s += postsAlong(pp => (a === 'x' ? pp.y : pp.x) > cPos + 1e-6);
     const dk = 'fill="var(--ink)" fill-opacity=".82"', wk = 'fill="var(--ink)" fill-opacity=".5"';
@@ -1463,10 +1468,10 @@ function drawElev(){
     s += `<line x1="${px(0)}" y1="${pz(topCol)}" x2="${px(Len)}" y2="${pz(topCol)}" stroke="${ink}" stroke-width="1" stroke-dasharray="4 3"/>`;
   } else {
     s += facade(face, strM ? 'str' : 'arc', false);
-    s += poly(roofPts(), `fill="${strM ? 'var(--grid)' : ($('rf').value === 'metal' ? '#6d7480' : '#7a3b2e')}" fill-opacity="${strM ? 0.35 : 0.8}" stroke="${ink}" stroke-width="1"`);
+    if (rf.shape !== 'none') s += poly(roofPts(), `fill="${strM ? 'var(--grid)' : ($('rf').value === 'metal' ? '#6d7480' : '#7a3b2e')}" fill-opacity="${strM ? 0.35 : 0.8}" stroke="${ink}" stroke-width="1"`);
     if (strM) s += postsAlong(() => true);
   }
-  s += `<text x="${px(Len / 2) + 8}" y="${pz(eave) - 8}" text-anchor="start" style="fill:${cut || strM ? ink : '#fff'};font-size:11px">${({ hip: 'ปั้นหยา', gable: 'จั่ว', shed: 'เพิงหมาแหงน' })[rf.shape]} ${rf.deg}°</text>`;
+  s += `<text x="${px(Len / 2) + 8}" y="${pz(eave) - 8}" text-anchor="start" style="fill:${cut || strM ? ink : '#fff'};font-size:11px">${rf.shape === 'none' ? '' : ({ hip: 'ปั้นหยา', gable: 'จั่ว', shed: 'เพิงหมาแหงน' })[rf.shape] + ' ' + rf.deg + '°'}</text>`;
   // title
   const fl = ev === 'F' ? 'แนวกริด 1' : ev === 'B' ? `แนวกริด ${ny() + 1}` : ev === 'L' ? 'แนวกริด A' : ev === 'R' ? `แนวกริด ${L1(nx())}` : `ตัดที่ ${fmt(cPos, 2)} ม. จากกริด ${olab(0)} (ระหว่างกริด ${olab(kC)}–${olab(kC + 1)}) มองไปทางกริด ${olab(kC + 1)}`;
   s += `<text x="${ML}" y="20" style="fill:${ink};font-weight:700;font-size:14px">${cut ? EVN[ev] : 'รูป' + EVN[ev]}</text><text x="${ML}" y="35" style="fill:var(--muted);font-size:11px">${fl} · ${strM ? 'แสดงงานโครงสร้าง' : 'แสดงงานสถาปัตยกรรม'}</text>`;
@@ -1493,7 +1498,7 @@ function drawElev(){
   s += vchain(c1, [...Zs, ridge]) + vchain(c2, [base, topCol]) + vchain(c3, [0, ridge]);
   svg.innerHTML = s;
 }
-function update(){ const q = compute(); const r = RF(); $('sumR').textContent = `${({ hip: 'ปั้นหยา', gable: 'จั่ว', shed: 'เพิง' })[r.shape]} ${r.deg}° · ${f2(r.kg / 1000)} ตัน`; drawPlan(); drawElev(); render(q); build3D(); }
+function update(){ const q = compute(); const r = RF(); $('sumR').textContent = r.shape === 'none' ? 'ไม่มีหลังคา' : `${({ hip: 'ปั้นหยา', gable: 'จั่ว', shed: 'เพิง' })[r.shape]} ${r.deg}° · ${f2(r.kg / 1000)} ตัน`; drawPlan(); drawElev(); render(q); build3D(); }
 
 // ---- new project ----
 function newProject(o){
@@ -1504,6 +1509,7 @@ function newProject(o){
   G.lv.splice(0, G.lv.length, ...Array.from({ length: n }, (_, i) => ({ h, t: i ? 0.12 : 0.10 })));
   FL.splice(0, FL.length, ...Array.from({ length: n }, () => newFloor()));
   FD.fnd.clear(); FD.gb.clear(); FD.meter = null; FD.sep = null; FD.db = null;
+  G.blank = o.tpl === 'blank'; G.slab = !G.blank; $('hasSlab').checked = G.slab; $('rshape').value = G.blank ? 'none' : ($('rshape').value === 'none' ? 'hip' : $('rshape').value);
   if (o.tpl === 'sample') initDefaults();
   if (o.tpl === 'outer' || o.tpl === 'sample'){
     FL.forEach((F, f) => { segs().forEach(sg => { if (sg.ext) { F.walls.add(sg.k); if (o.tpl === 'outer' && sg.L >= 2.5) F.open.set(sg.k, ['W1']); } }); });
@@ -1517,6 +1523,6 @@ window.MOE_newProject = newProject;
 initDefaults(); renderAxes(); ['C', 'F', 'B', 'G', 'D', 'W', 'S'].forEach(renderTypes); renderLevels(); init3D(); update();
 })();
 </script>
-<script src="../assets/app.js?v=20261127d" defer></script>
+<script src="../assets/app.js?v=20261201a" defer></script>
 </body>
 </html>

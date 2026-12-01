@@ -163,7 +163,7 @@
     '<div class="np-row"><label>จำนวนชั้น<select name="fl"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>' +
     '<label>สูงชั้นละ (ม.)<input name="h" type="text" value="3.0" inputmode="decimal"></label></div>' +
     '<fieldset><legend>เริ่มจาก</legend>' +
-      '<label class="np-opt"><input type="radio" name="tpl" value="blank" checked><span><b>ว่าง</b> มีแค่กริด เสา คาน</span></label>' +
+      '<label class="np-opt"><input type="radio" name="tpl" value="blank" checked><span><b>ว่าง</b> มีแค่เส้นกริด ไม่มีเสา คาน ฐานราก หลังคา</span></label>' +
       '<label class="np-opt"><input type="radio" name="tpl" value="outer"><span><b>ผนังรอบนอก</b> + หน้าต่าง + ประตู 1 บาน</span></label>' +
       '<label class="np-opt"><input type="radio" name="tpl" value="sample"><span><b>บ้านตัวอย่าง</b> ผนัง ห้องน้ำ งานระบบ</span></label>' +
     '</fieldset>' +
