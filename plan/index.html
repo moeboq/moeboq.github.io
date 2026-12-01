@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Kanit:wght@600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../assets/site.css?v=20261201a">
+<link rel="stylesheet" href="../assets/site.css?v=20261201c">
 <style>
 /* Layout: drafting workbench — settings rail left, plan + 3D centre, BOQ sheet below; brand deep red / brown / charcoal on cool grey */
 :root{
@@ -26,7 +26,7 @@
   --c-col:#D32F2F; --c-beam:#1E63B5; --c-slab:#B8C4D0; --c-fnd:#2E7D32; --c-gb:#7B3FA0; --c-pile:#6B6F76;
   --bg:#E4E4E6; --surface:#EFEFF1; --sunk:#E8E8EB; --ink:#1C1C1E; --muted:#5E5E64; --line:#CFCFD4;
   --accent:#8B1E16; --accent-ink:#F0F0F2; --brown:#8B5E3C; --wall:#3A3A3E; --bay:#F6F6F7; --bath:#E7D6C9; --grid:#B9B9BF; --facade:#D9D1C8; --facade2:#C4BAB0; --glass:#9EC3D6;
-  --display:"Kanit","Sarabun",system-ui,sans-serif; --body:"Sarabun","Tahoma",system-ui,sans-serif;
+  --display:"Noto Sans Thai","Kanit","Sarabun",system-ui,sans-serif; --body:"Noto Sans Thai","Sarabun","Tahoma",system-ui,sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
@@ -67,6 +67,12 @@ legend{font-family:var(--display);font-weight:500;font-size:14px;padding:0 6px}
 .cutw{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center}.cutw[hidden]{display:none}.cutw .key{display:inline-flex;align-items:center;gap:6px}.cuthint{font-size:13px;color:var(--muted)}
 .axm{display:flex;background:var(--sunk);border-radius:999px;padding:3px;gap:2px;margin:0 0 8px}.axm button{flex:1;font:inherit;font-size:13px;font-weight:600;border:0;background:none;color:var(--muted);padding:5px 6px;border-radius:999px;cursor:pointer}.axm button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}.axm button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .slabk{display:flex;gap:8px;align-items:center;margin:4px 0 8px;font-size:14px}.slabk input{accent-color:var(--accent);width:16px;height:16px}
+.nogrid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;gap:10px;width:min(360px,calc(100% - 32px));padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.08);z-index:5}
+.nogrid b{font-size:20px}.nogrid span,.nogrid small{color:var(--muted);font-size:14px}.nogrid label{display:grid;gap:4px;font-weight:600;font-size:14px}
+.nogrid input{font:inherit;font-weight:400;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--sunk);color:var(--ink)}
+.nogrid .ngerr{margin:0;color:var(--accent);font-weight:600;font-size:14px}.nogrid .ngerr:empty{display:none}.nogrid .ngbtn{justify-self:start;border-radius:999px;padding:10px 20px}
+.ngh{margin:4px 0;color:var(--muted);font-size:14px}
+.is-nogrid .axm,.is-nogrid #addX,.is-nogrid #addY{display:none}
 .layers .key{color:var(--ink);font-size:14px;cursor:pointer}
 .layers input{accent-color:var(--accent);width:16px;height:16px}
 .sw{width:14px;height:10px;border-radius:2px;display:inline-block;border:1px solid var(--line)}
@@ -190,7 +196,7 @@ tr.gsub td{font-weight:700;border-top:2px solid var(--line)}
 </style>
 <style>
 /* site skin for the plan tool: white panels, green & purple accents */
-:root{--bg:#EAF3FC;--surface:#FFFFFF;--sunk:#F3F8FD;--line:#D5E0EC;--ink:#1B2A41;--muted:#66758A;--accent:#780101;--accent-ink:#FFFFFF;--display:"Anton","Kanit",sans-serif;--body:"Inter","IBM Plex Sans Thai",system-ui,sans-serif}
+:root{--bg:#EAF3FC;--surface:#FFFFFF;--sunk:#F3F8FD;--line:#D5E0EC;--ink:#1B2A41;--muted:#66758A;--accent:#780101;--accent-ink:#FFFFFF;--display:"Anton","Noto Sans Thai","Kanit",sans-serif;--body:"Inter","Noto Sans Thai","IBM Plex Sans Thai",system-ui,sans-serif}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1733;--surface:#122348;--sunk:#0F1E3E;--line:#26396A;--ink:#EEF2F8;--muted:#AEBBD0;--accent:#F0506A;--accent-ink:#FFFFFF}}
 :root[data-theme="dark"]{--bg:#0B1733;--surface:#122348;--sunk:#0F1E3E;--line:#26396A;--ink:#EEF2F8;--muted:#AEBBD0;--accent:#F0506A;--accent-ink:#FFFFFF}
 .panel,details.sec{border-radius:0!important}
@@ -200,7 +206,7 @@ details.sec{border:1px solid var(--line);border-radius:14px;box-shadow:none}
 .wrap{gap:24px}
 header .eyebrow{width:max-content;max-width:100%}
 </style>
-<link rel="stylesheet" href="../assets/app.css?v=20261201a">
+<link rel="stylesheet" href="../assets/app.css?v=20261201c">
 </head>
 <body>
 <div class="wrap">
@@ -370,7 +376,7 @@ header .eyebrow{width:max-content;max-width:100%}
     <a href="../en/" hreflang="en" lang="en" style="justify-self:center;margin-top:6px">English</a>
   </div>
 </div><!--/menu-->
-<script src="../assets/site.js?v=20261201a" defer></script>
+<script src="../assets/site.js?v=20261201c" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
@@ -550,6 +556,9 @@ function rowZ(i){
   return `<div class="lr g-z"><span class="lab">ชั้น ${i + 1}</span><input type="number" step="0.05" min="2.2" max="6" value="${G.lv[i].h}" data-z="h" data-i="${i}" aria-label="ความสูงชั้น ${i + 1}"><input type="number" step="0.01" min="0.08" max="0.3" value="${G.lv[i].t}" data-z="t" data-i="${i}" aria-label="ความหนาพื้นชั้น ${i + 1}"><span class="cumv" id="elz${i}"></span><button type="button" class="x" data-del="z" ${last && G.lv.length > 1 ? '' : 'disabled'} aria-label="ลบชั้น ${i + 1}">×</button></div>`;
 }
 function renderAxes(){
+  document.documentElement.classList.toggle('is-nogrid', !!G.nogrid);
+  if (G.nogrid){ ['X', 'Y'].forEach(A => { $('ls' + A).innerHTML = '<p class="ngh">ยังไม่มีเส้นกริด · กำหนดที่หน้าจอแปลน</p>'; $('add' + A).disabled = true; $('sum' + A).textContent = 'ยังไม่มีกริด'; $('lh' + A).innerHTML = ''; });
+    $('lsZ').innerHTML = G.lv.map((_, i) => rowZ(i)).join(''); return; }
   ['x', 'y'].forEach(ax => { const arr = ax === 'x' ? G.xs : G.ys, L = $('ls' + ax.toUpperCase());
     L.innerHTML = AXM[ax] === 'ord' ? Array.from({ length: arr.length + 1 }, (_, i) => rowOrd(ax, i)).join('') : arr.map((_, i) => rowXY(ax, i)).join(''); axisHead(ax); });
   $('lsZ').innerHTML = G.lv.map((_, i) => rowZ(i)).join('');
@@ -558,6 +567,7 @@ function renderAxes(){
 }
 function baseLv(){ const v = parseFloat(($('base') || {}).value); return isFinite(v) && v >= 0 && v <= 2 ? v : 0.5; }
 function axisSums(){
+  if (G.nogrid) return;
   const X = cum(G.xs), Y = cum(G.ys);
   G.xs.forEach((_, i) => { const e = $('cumx' + i); if (e) e.textContent = f2(X[i + 1]); const s2 = $('spx' + (i + 1)); if (s2) s2.textContent = '+' + f2(G.xs[i]); });
   G.ys.forEach((_, i) => { const e = $('cumy' + i); if (e) e.textContent = f2(Y[i + 1]); const s2 = $('spy' + (i + 1)); if (s2) s2.textContent = '+' + f2(G.ys[i]); });
@@ -570,7 +580,7 @@ function axisSums(){
 }
 function inRange(el){ const v = parseFloat(el.value), lo = +el.min, hi = +el.max; const ok = isFinite(v) && v >= lo && v <= hi; el.classList.toggle('bad', !ok); el.title = ok ? '' : `ใส่ค่า ${lo}–${hi}`; return ok ? v : null; }
 document.addEventListener('input', e => {
-  const t = e.target; if (!t.closest || t.closest('.sitebar,.menu,.a-top,.v3bar') || !(t.closest('.main') || t.closest('#app'))) return;
+  const t = e.target; if (!t.closest || t.closest('.sitebar,.menu,.a-top,.v3bar,.nogrid,.np-modal') || !(t.closest('.main') || t.closest('#app'))) return;
   if (t.id === 'hasSlab'){ G.slab = t.checked; update(); return; }
   if (t.dataset.ord){ const ax = t.dataset.ord, arr = ax === 'x' ? G.xs : G.ys, i = +t.dataset.i, P = cum(arr), v = inRange(t);
     if (v !== null){ const d = v - P[i]; arr[i - 1] = +(arr[i - 1] + d).toFixed(3); if (i < arr.length) arr[i] = +(arr[i] - d).toFixed(3); axisSums(); update(); } return; }
@@ -837,7 +847,27 @@ function legend(Dd){
 }
 
 // ================= plan drawing =================
+function noGridCard(on){
+  const svg = $('plan'); let c = document.querySelector('.nogrid');
+  if (!on){ if (c) c.remove(); svg.style.visibility = ''; return; }
+  if (!c){ c = document.createElement('div'); c.className = 'nogrid';
+    c.innerHTML = '<b>ยังไม่มีเส้นกริด</b><span>เริ่มจากกำหนดเส้นกริดก่อน แล้วค่อยวางเสา คาน ผนัง</span>'
+      + '<label>ระยะกริดแกน X (ม.)<input type="text" class="ngx" value="4 4" inputmode="decimal"></label>'
+      + '<label>ระยะกริดแกน Y (ม.)<input type="text" class="ngy" value="4 4" inputmode="decimal"></label>'
+      + '<small>เว้นวรรคคั่นแต่ละช่วง · พิมพ์ 3*4 = 4 4 4</small><p class="ngerr"></p><button type="button" class="btn ngbtn">สร้างเส้นกริด</button>';
+    c.querySelector('.ngbtn').addEventListener('click', () => {
+      const ps = t => { const o = []; String(t).trim().split(/[\s,]+/).forEach(k => { if (!k) return; const m = k.match(/^(\d+)\s*[*x×]\s*([\d.]+)$/); if (m) for (let i = 0; i < +m[1]; i++) o.push(+m[2]); else o.push(parseFloat(k)); }); return o; };
+      const bad = a => !a.length || a.length > 10 || a.some(v => !isFinite(v) || v < 0.5 || v > 15);
+      const xs = ps(c.querySelector('.ngx').value), ys = ps(c.querySelector('.ngy').value);
+      if (bad(xs) || bad(ys)){ c.querySelector('.ngerr').textContent = 'ใส่ 1–10 ช่วงต่อแกน ช่วงละ 0.5–15 ม.'; return; }
+      G.xs.splice(0, G.xs.length, ...xs); G.ys.splice(0, G.ys.length, ...ys); G.nogrid = false; if (R) R.fitted = false; renderAxes(); update(); });
+  }
+  if (c.parentNode !== svg.parentNode) svg.parentNode.insertBefore(c, svg.nextSibling);
+  if (getComputedStyle(svg.parentNode).position === 'static') svg.parentNode.style.position = 'relative';
+  svg.style.visibility = 'hidden';
+}
 function drawPlan(){
+  if (G.nogrid){ noGridCard(true); $('plegend').innerHTML = ''; return; } noGridCard(false);
   const svg = $('plan'), X = cum(G.xs), Y = cum(G.ys), W = X[X.length - 1], H = Y[Y.length - 1];
   const S = Math.min(40, 520 / Math.max(W, H)), MT = 92, ML = 92, MR = 34, MB = 34;
   svg.setAttribute('viewBox', `0 0 ${W * S + ML + MR} ${H * S + MT + MB}`);
@@ -968,7 +998,7 @@ $('plan').addEventListener('click', e => {
 
 // ================= quantities =================
 function compute(){
-  const n = G.lv.length, X = cum(G.xs), Y = cum(G.ys), W = X[X.length - 1], D = Y[Y.length - 1], A = W * D, S = segs();
+  const n = G.lv.length, X = cum(G.xs), Y = cum(G.ys), W = X[X.length - 1], D = Y[Y.length - 1], A = G.nogrid ? 0 : W * D, S = G.nogrid ? [] : segs();
   const ped = Math.max(0.5, +$('ped').value || 1), base = baseLv(), pedH = ped + base;
   const Hs = G.lv.map(l => l.h);
   let vF = 0, fF = 0, vPed = 0, fPed = 0, vCol = 0, fCol = 0, exc = 0, leanV = 0, sandF = 0, piles = 0, vGB = 0, fGB = 0, vB = 0, fB = 0, Lgb = 0;
@@ -1081,7 +1111,7 @@ function render(q){
   tsv += `\t\t\t\t\tรวมค่าวัสดุและค่าแรง\t${sum.toFixed(2)}\n\t\t\t\t\tค่าดำเนินการและกำไร\t${ohp.toFixed(2)}\n\t\t\t\t\tภาษีมูลค่าเพิ่ม\t${vat.toFixed(2)}\n\t\t\t\t\tรวมราคาทั้งสิ้น\t${tot.toFixed(2)}\n`;
   $('tb').innerHTML = html; lastTSV = tsv;
   $('kTot').textContent = fmt(tot) + ' บาท'; $('kArea').textContent = fmt(q.floorA, 1) + ' ตร.ม.';
-  $('kPsm').textContent = fmt(tot / q.floorA) + ' บาท/ตร.ม.'; $('kCS').textContent = fmt(q.vConc, 1) + ' ลบ.ม. / ' + f2(q.steel / 1000) + ' ตัน';
+  $('kPsm').textContent = (q.floorA ? fmt(tot / q.floorA) : '0') + ' บาท/ตร.ม.'; $('kCS').textContent = fmt(q.vConc, 1) + ' ลบ.ม. / ' + f2(q.steel / 1000) + ' ตัน';
   const sc = [];
   TY.F.forEach(t => q.cnt.F[t.id] && sc.push(`<div><b>${t.id} · ${f2(t.B)}×${f2(t.L)}×${f2(t.t)} ม.</b>${q.cnt.F[t.id]} ฐาน · เข็ม ${t.p} ต้น/ฐาน</div>`));
   TY.C.forEach(t => q.cnt.C[t.id] && sc.push(`<div><b>${t.id} · ${f2(t.b)}×${f2(t.d)} ม.</b>${q.cnt.C[t.id]} ต้น (รวมทุกชั้น)</div>`));
@@ -1132,6 +1162,7 @@ function init3D(){
 function build3D(){
   if (!R) return;
   const g = R.group; while (g.children.length) { const c = g.children.pop(); c.geometry && c.geometry.dispose(); }
+  if (G.nogrid) return;
   const Ly = { fnd: $('lyF').checked, str: $('lyS').checked, arc: $('lyA').checked, roof: $('lyR').checked, frm: $('lyT').checked, mep: $('lyM').checked };
   const n = G.lv.length, X = cum(G.xs), Y = cum(G.ys), W = X[X.length - 1], D = Y[Y.length - 1], S = segs(), base = baseLv(), ped = Math.max(0.5, +$('ped').value || 1) + base;
   const Z = cum(G.lv.map(l => l.h)), acc = new THREE.Color(css('--c-col') || '#D32F2F');
@@ -1383,6 +1414,7 @@ $('cutm').addEventListener('change', () => renderEvBar());
 })();
 function drawElev(){
   renderEvBar();
+  if (G.nogrid){ $('elev').innerHTML = ''; return; }
   const X = cum(G.xs), Y = cum(G.ys), W = X[X.length - 1], D = Y[Y.length - 1], n = G.lv.length, base = baseLv(), ped = Math.max(0.5, +$('ped').value || 1);
   const Zs = [0, base]; G.lv.forEach(l => Zs.push(Zs[Zs.length - 1] + l.h));
   const topCol = Zs[Zs.length - 1], rf = RF(), O = rf.o, eave = topCol - O * rf.tan;
@@ -1498,7 +1530,38 @@ function drawElev(){
   s += vchain(c1, [...Zs, ridge]) + vchain(c2, [base, topCol]) + vchain(c3, [0, ridge]);
   svg.innerHTML = s;
 }
-function update(){ const q = compute(); const r = RF(); $('sumR').textContent = r.shape === 'none' ? 'ไม่มีหลังคา' : `${({ hip: 'ปั้นหยา', gable: 'จั่ว', shed: 'เพิง' })[r.shape]} ${r.deg}° · ${f2(r.kg / 1000)} ตัน`; drawPlan(); drawElev(); render(q); build3D(); }
+function update(){ setTimeout(() => window.MOE_onChange && window.MOE_onChange(), 0); const q = compute(); const r = RF(); $('sumR').textContent = r.shape === 'none' ? 'ไม่มีหลังคา' : `${({ hip: 'ปั้นหยา', gable: 'จั่ว', shed: 'เพิง' })[r.shape]} ${r.deg}° · ${f2(r.kg / 1000)} ตัน`; drawPlan(); drawElev(); render(q); build3D(); }
+
+
+// ---- save / load (used by the app shell) ----
+const SETK = ['base', 'ped', 'rshape', 'rdir', 'rf', 'rpitch', 'rover', 'secR', 'spR', 'secP', 'spP', 'secK', 'wm', 'ohp', 'vat'];
+function getState(){
+  const M = m => [...m.entries()].map(([k, v]) => [k, Array.isArray(v) ? [...v] : (v && typeof v === 'object') ? { ...v } : v]);
+  return { v: 1, G: { xs: [...G.xs], ys: [...G.ys], lv: G.lv.map(l => ({ ...l })), slab: G.slab !== false, blank: !!G.blank, nogrid: !!G.nogrid },
+    FL: FL.map(F => ({ walls: [...F.walls], bath: [...F.bath], open: M(F.open), col: M(F.col), beam: M(F.beam), mep: M(F.mep), ele: M(F.ele) })),
+    FD: { fnd: M(FD.fnd), gb: M(FD.gb), meter: FD.meter, sep: FD.sep, db: FD.db },
+    TY: JSON.parse(JSON.stringify(TY)), SEQ: { ...SEQ }, set: Object.fromEntries(SETK.map(id => [id, $(id) ? $(id).value : null])) };
+}
+function setState(st){
+  if (!st || !st.G || !Array.isArray(st.FL)) return false;
+  G.xs.splice(0, G.xs.length, ...st.G.xs); G.ys.splice(0, G.ys.length, ...st.G.ys); G.lv.splice(0, G.lv.length, ...st.G.lv.map(l => ({ ...l })));
+  G.slab = st.G.slab !== false; G.blank = !!st.G.blank; G.nogrid = !!st.G.nogrid; $('hasSlab').checked = G.slab;
+  FL.splice(0, FL.length, ...st.FL.map(F => ({ walls: new Set(F.walls), bath: new Set(F.bath), open: new Map(F.open), col: new Map(F.col), beam: new Map(F.beam), mep: new Map(F.mep), ele: new Map(F.ele) })));
+  FD.fnd = new Map(st.FD.fnd); FD.gb = new Map(st.FD.gb); FD.meter = st.FD.meter || null; FD.sep = st.FD.sep || null; FD.db = st.FD.db || null;
+  if (st.TY) Object.keys(TY).forEach(k => { if (Array.isArray(st.TY[k]) && st.TY[k].length) TY[k] = st.TY[k]; });
+  if (st.SEQ) Object.assign(SEQ, st.SEQ);
+  ['C', 'F', 'B', 'G', 'D', 'W', 'S'].forEach(renderTypes);
+  if (st.set) SETK.forEach(id => { const el = $(id); if (el && st.set[id] != null) el.value = st.set[id]; });
+  UI.lvl = 0; UI.cutP = { sx: null, sy: null }; UI.cutK = 0; if (R) R.fitted = false;
+  renderAxes(); renderLevels(); update(); return true;
+}
+function thumb(){
+  try { if (!R || G.nogrid) return null; const c = R.renderer.domElement; if (!c.width || !c.height) return null;
+    R.renderer.render(R.scene, R.cam); const o = document.createElement('canvas'); o.width = 360; o.height = 240; const x = o.getContext('2d');
+    x.fillStyle = '#F7FAFD'; x.fillRect(0, 0, 360, 240); const sc = Math.min(360 / c.width, 240 / c.height) * 1.15, w = c.width * sc, h = c.height * sc;
+    x.drawImage(c, (360 - w) / 2, (240 - h) / 2, w, h); return o.toDataURL('image/jpeg', 0.72); } catch (e) { return null; }
+}
+window.MOE_getState = getState; window.MOE_setState = setState; window.MOE_thumb = thumb;
 
 // ---- new project ----
 function newProject(o){
@@ -1509,7 +1572,7 @@ function newProject(o){
   G.lv.splice(0, G.lv.length, ...Array.from({ length: n }, (_, i) => ({ h, t: i ? 0.12 : 0.10 })));
   FL.splice(0, FL.length, ...Array.from({ length: n }, () => newFloor()));
   FD.fnd.clear(); FD.gb.clear(); FD.meter = null; FD.sep = null; FD.db = null;
-  G.blank = o.tpl === 'blank'; G.slab = !G.blank; $('hasSlab').checked = G.slab; $('rshape').value = G.blank ? 'none' : ($('rshape').value === 'none' ? 'hip' : $('rshape').value);
+  G.blank = o.tpl === 'blank'; G.nogrid = G.blank; G.slab = !G.blank; $('hasSlab').checked = G.slab; $('rshape').value = G.blank ? 'none' : ($('rshape').value === 'none' ? 'hip' : $('rshape').value);
   if (o.tpl === 'sample') initDefaults();
   if (o.tpl === 'outer' || o.tpl === 'sample'){
     FL.forEach((F, f) => { segs().forEach(sg => { if (sg.ext) { F.walls.add(sg.k); if (o.tpl === 'outer' && sg.L >= 2.5) F.open.set(sg.k, ['W1']); } }); });
@@ -1523,6 +1586,6 @@ window.MOE_newProject = newProject;
 initDefaults(); renderAxes(); ['C', 'F', 'B', 'G', 'D', 'W', 'S'].forEach(renderTypes); renderLevels(); init3D(); update();
 })();
 </script>
-<script src="../assets/app.js?v=20261201a" defer></script>
+<script src="../assets/app.js?v=20261201c" defer></script>
 </body>
 </html>

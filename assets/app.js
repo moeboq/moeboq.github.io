@@ -5,6 +5,7 @@
   if (!$('plan') || !$('three')) return;
   var PRO_URL = '../pro/#waitlist', PRO = !!window.MOE_PRO;
   var P = {
+    home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>', download: '<path d="M12 4v11M7 10l5 5 5-5"/><path d="M4 19h16"/>', upload: '<path d="M12 16V5M7 10l5-5 5 5"/><path d="M4 19h16"/>', trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>', pen: '<path d="M4 20l4-1 11-11-3-3L5 16z"/>', folder: '<path d="M3 6h6l2 2h10v11H3z"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
     grid: '<path d="M7 3v18M17 3v18M3 8h18M3 16h18"/>', level: '<path d="M3 8h14M3 16h14"/><path d="M19 6l2 2-2 2M19 14l2 2-2 2"/>',
     wall: '<rect x="3" y="8" width="18" height="8"/><path d="M3 12h18M9 8v4M15 12v4"/>', door: '<path d="M5 21V4h9v17M5 21h14"/><circle cx="11.5" cy="13" r=".8"/>',
@@ -35,7 +36,9 @@
   app.innerHTML =
     '<div class="a-top">' +
       '<a class="a-logo" href="../" aria-label="MOE BOQ หน้าแรก"><i></i>MOE BOQ</a><span class="a-sep"></span>' +
-      '<div class="a-proj">วาดแปลนออก BOQ <small>· <span class="pname">โปรเจกต์ตัวอย่าง</span></small></div>' +
+      '<button type="button" class="a-btn only a-home" title="หน้าเริ่ม / โปรเจกต์ทั้งหมด">' + ic('home', 16) + '</button>' +
+      '<div class="a-proj"><span class="pname">โปรเจกต์ตัวอย่าง</span> <small class="psave"></small></div>' +
+      '<button type="button" class="a-btn only a-dl" title="บันทึกเป็นไฟล์ .moeboq">' + ic('download', 16) + '</button>' +
       '<button type="button" class="a-btn a-new" title="เริ่มโปรเจกต์ใหม่">' + ic('plus', 16) + '<span class="lbl">โปรเจกต์ใหม่</span></button><span class="a-sp"></span>' +
       '<button type="button" class="a-btn a-tog" data-tog="fl-l">' + ic('list', 16) + '<span class="lbl">โปรเจกต์</span></button>' +
       '<button type="button" class="a-btn a-tog" data-tog="fl-r">' + ic('sliders', 16) + '<span class="lbl">คุณสมบัติ</span></button>' +
@@ -158,12 +161,12 @@
   np.innerHTML = '<form class="box np" role="dialog" aria-modal="true" aria-labelledby="np-h">' +
     '<h2 id="np-h">เริ่มโปรเจกต์ใหม่</h2>' +
     '<label>ชื่อโปรเจกต์<input name="nm" type="text" value="บ้านใหม่" maxlength="60"></label>' +
-    '<label>ระยะกริดแกน X (ม.) <small>เว้นวรรคคั่น · ใช้ 3*4 ได้</small><input name="xs" type="text" value="4 4" inputmode="decimal"></label>' +
-    '<label>ระยะกริดแกน Y (ม.)<input name="ys" type="text" value="4 4" inputmode="decimal"></label>' +
+    '<div class="np-grid"><label>ระยะกริดแกน X (ม.) <small>เว้นวรรคคั่น · ใช้ 3*4 ได้</small><input name="xs" type="text" value="4 4" inputmode="decimal"></label>' +
+    '<label>ระยะกริดแกน Y (ม.)<input name="ys" type="text" value="4 4" inputmode="decimal"></label></div>' +
     '<div class="np-row"><label>จำนวนชั้น<select name="fl"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>' +
     '<label>สูงชั้นละ (ม.)<input name="h" type="text" value="3.0" inputmode="decimal"></label></div>' +
     '<fieldset><legend>เริ่มจาก</legend>' +
-      '<label class="np-opt"><input type="radio" name="tpl" value="blank" checked><span><b>ว่าง</b> มีแค่เส้นกริด ไม่มีเสา คาน ฐานราก หลังคา</span></label>' +
+      '<label class="np-opt"><input type="radio" name="tpl" value="blank" checked><span><b>ว่าง</b> ไม่มีอะไรเลย เริ่มจากกำหนดเส้นกริดเอง</span></label>' +
       '<label class="np-opt"><input type="radio" name="tpl" value="outer"><span><b>ผนังรอบนอก</b> + หน้าต่าง + ประตู 1 บาน</span></label>' +
       '<label class="np-opt"><input type="radio" name="tpl" value="sample"><span><b>บ้านตัวอย่าง</b> ผนัง ห้องน้ำ งานระบบ</span></label>' +
     '</fieldset>' +
@@ -173,20 +176,107 @@
   document.body.appendChild(np);
   var npf = np.querySelector('form');
   var parseSp = function(t){ var out = []; String(t).trim().split(/[\s,]+/).forEach(function(tok){ if (!tok) return; var m = tok.match(/^(\d+)\s*[*x×]\s*([\d.]+)$/); if (m) { for (var i = 0; i < +m[1]; i++) out.push(+m[2]); } else out.push(parseFloat(tok)); }); return out; };
-  var openNP = function(){ np.hidden = false; npf.querySelector('[name=nm]').select(); npf.querySelector('.np-err').textContent = ''; };
+  var syncNP = function(){ npf.querySelector('.np-grid').hidden = npf.querySelector('[name=tpl]:checked').value === 'blank'; };
+  npf.addEventListener('change', syncNP);
+  var openNP = function(){ syncNP(); np.hidden = false; npf.querySelector('[name=nm]').select(); npf.querySelector('.np-err').textContent = ''; };
   app.addEventListener('click', function(e){ if (e.target.closest('.a-new')) openNP(); });
   np.addEventListener('click', function(e){ if (e.target === np || e.target.closest('.np-x')) np.hidden = true; });
   npf.addEventListener('submit', function(e){
     e.preventDefault(); var fd = new FormData(npf), err = npf.querySelector('.np-err');
-    var xs = parseSp(fd.get('xs')), ys = parseSp(fd.get('ys')), bad = function(a){ return !a.length || a.length > 10 || a.some(function(v){ return !isFinite(v) || v < 0.5 || v > 15; }); };
+    var blank = fd.get('tpl') === 'blank', xs = blank ? [4] : parseSp(fd.get('xs')), ys = blank ? [4] : parseSp(fd.get('ys')), bad = function(a){ return !a.length || a.length > 10 || a.some(function(v){ return !isFinite(v) || v < 0.5 || v > 15; }); };
     if (bad(xs)) { err.textContent = 'ระยะแกน X ไม่ถูกต้อง: ใส่ 1–10 ช่วง ช่วงละ 0.5–15 ม.'; return; }
     if (bad(ys)) { err.textContent = 'ระยะแกน Y ไม่ถูกต้อง: ใส่ 1–10 ช่วง ช่วงละ 0.5–15 ม.'; return; }
     var h = parseFloat(fd.get('h')); if (!(h >= 2.2 && h <= 6)) { err.textContent = 'ความสูงชั้นใส่ได้ 2.2–6 ม.'; return; }
     if (!window.MOE_newProject || !window.MOE_newProject({ xs: xs, ys: ys, floors: +fd.get('fl'), h: h, tpl: fd.get('tpl') })) { err.textContent = 'สร้างไม่สำเร็จ ลองใหม่อีกครั้ง'; return; }
     var nm = String(fd.get('nm') || '').trim() || 'บ้านใหม่'; q('.pname').textContent = nm; document.title = nm + ' · วาดแปลนออก BOQ | MOE BOQ';
-    np.hidden = true; show('plan');
+    np.hidden = true; show('plan'); PJ.create(nm);
   });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') np.hidden = true; });
+
+
+  // ---------- projects: local save + start screen ----------
+  var LS = { get: function(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function(k, v){ try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }, del: function(k){ try { localStorage.removeItem(k); } catch (e) {} } };
+  var PJ = {
+    cur: null, busy: false, t: 0,
+    list: function(){ try { return JSON.parse(LS.get('moe-proj-index')) || []; } catch (e) { return []; } },
+    saveList: function(l){ LS.set('moe-proj-index', JSON.stringify(l)); },
+    meta: function(){ var t = $('kTot'), a = $('kArea'); return { total: t ? t.textContent : '', area: a ? a.textContent : '' }; },
+    save: function(){
+      if (!PJ.cur || !window.MOE_getState) return;
+      var st = window.MOE_getState(), m = PJ.meta(), ok = LS.set('moe-proj-' + PJ.cur.id, JSON.stringify(st));
+      var l = PJ.list().filter(function(x){ return x.id !== PJ.cur.id; });
+      l.unshift({ id: PJ.cur.id, name: PJ.cur.name, updated: Date.now(), total: m.total, area: m.area, thumb: (window.MOE_thumb && window.MOE_thumb()) || '' });
+      PJ.saveList(l); LS.set('moe-proj-last', PJ.cur.id);
+      q('.psave').textContent = ok ? '· บันทึกแล้ว' : '· บันทึกไม่ได้ (พื้นที่เบราว์เซอร์เต็ม)';
+    },
+    quiet: 0,
+    later: function(){ if (!PJ.cur || PJ.busy || Date.now() < PJ.quiet) return; q('.psave').textContent = '· กำลังบันทึก…'; clearTimeout(PJ.t); PJ.t = setTimeout(PJ.save, 900); },
+    setName: function(nm){ PJ.cur.name = nm; q('.pname').textContent = nm; document.title = nm + ' · วาดแปลนออก BOQ | MOE BOQ'; },
+    create: function(nm){ PJ.cur = { id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: nm }; PJ.setName(nm); PJ.save(); hideStart(); },
+    open: function(id){ var raw = LS.get('moe-proj-' + id), it = PJ.list().filter(function(x){ return x.id === id; })[0]; if (!raw || !it) { alertNote('เปิดโปรเจกต์นี้ไม่ได้ ข้อมูลอาจถูกลบไปแล้ว'); return; }
+      var st; try { st = JSON.parse(raw); } catch (e) { alertNote('ไฟล์โปรเจกต์เสียหาย'); return; }
+      PJ.busy = true; var ok = window.MOE_setState && window.MOE_setState(st); PJ.busy = false; if (!ok) { alertNote('เปิดโปรเจกต์นี้ไม่ได้'); return; } PJ.quiet = Date.now() + 400;
+      PJ.cur = { id: id, name: it.name }; PJ.setName(it.name); q('.psave').textContent = '· บันทึกแล้ว'; LS.set('moe-proj-last', id); hideStart(); show('plan'); },
+    remove: function(id){ PJ.saveList(PJ.list().filter(function(x){ return x.id !== id; })); LS.del('moe-proj-' + id); if (PJ.cur && PJ.cur.id === id) PJ.cur = null; renderStart(); },
+    rename: function(id, nm){ var l = PJ.list(); l.forEach(function(x){ if (x.id === id) x.name = nm; }); PJ.saveList(l); if (PJ.cur && PJ.cur.id === id) PJ.setName(nm); renderStart(); },
+    download: function(id){ var raw = id ? LS.get('moe-proj-' + id) : JSON.stringify(window.MOE_getState()), it = id ? PJ.list().filter(function(x){ return x.id === id; })[0] : PJ.cur;
+      if (!raw) return; var nm = (it && it.name) || 'โปรเจกต์';
+      var blob = new Blob([JSON.stringify({ app: 'MOE BOQ', type: 'moeboq', v: 1, name: nm, saved: new Date().toISOString(), state: JSON.parse(raw) }, null, 1)], { type: 'application/json' });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nm.replace(/[\\/:*?"<>|]+/g, '_') + '.moeboq'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500); },
+    importFile: function(file){ var r = new FileReader(); r.onload = function(){ var d; try { d = JSON.parse(r.result); } catch (e) { alertNote('ไฟล์นี้ไม่ใช่ไฟล์ .moeboq'); return; }
+      var st = d && d.state ? d.state : d; PJ.busy = true; var ok = window.MOE_setState && window.MOE_setState(st); PJ.busy = false;
+      if (!ok) { alertNote('เปิดไฟล์นี้ไม่ได้ ไฟล์อาจไม่ใช่ของ MOE BOQ'); return; }
+      PJ.create((d && d.name) || file.name.replace(/\.(moeboq|json)$/i, '')); show('plan'); }; r.readAsText(file); }
+  };
+  window.MOE_onChange = function(){ PJ.later(); };
+  var alertNote = function(msg){ var n = st.querySelector('.st-note'); if (n) { n.textContent = msg; n.hidden = false; setTimeout(function(){ n.hidden = true; }, 4000); } };
+  var ago = function(t){ var d = (Date.now() - t) / 1000; if (d < 60) return 'เมื่อสักครู่'; if (d < 3600) return Math.floor(d / 60) + ' นาทีที่แล้ว'; if (d < 86400) return Math.floor(d / 3600) + ' ชม.ที่แล้ว'; if (d < 172800) return 'เมื่อวาน'; if (d < 604800) return Math.floor(d / 86400) + ' วันก่อน'; return new Date(t).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' }); };
+  var esc = function(t){ return String(t).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var TPLS = [['blank', 'ว่าง', 'ไม่มีอะไรเลย เริ่มจากกำหนดกริด', 'tpl-blank.jpg', 1], ['outer', 'ผนังรอบนอก', 'กริด + ผนัง หน้าต่าง ประตู', 'tpl-outer.jpg', 1], ['sample', 'บ้านชั้นเดียว', 'ห้องน้ำ งานระบบครบ', 'tpl-house1.jpg', 1], ['sample', 'บ้าน 2 ชั้น', 'ผนัง ห้องน้ำ 2 ชั้น', 'tpl-house2.jpg', 2]];
+  var st = document.createElement('div'); st.className = 'start'; st.setAttribute('role', 'dialog'); st.setAttribute('aria-label', 'หน้าเริ่มโปรเจกต์');
+  st.innerHTML = '<div class="st-top"><a class="a-logo" href="../"><i></i>MOE BOQ</a><span class="a-sp"></span><button type="button" class="a-btn st-close" hidden>กลับไปที่โปรเจกต์ ✕</button></div>' +
+    '<div class="st-body"><aside class="st-side"><button type="button" class="a-btn pri st-new">' + ic('plus', 16) + 'โปรเจกต์ใหม่</button>' +
+      '<button type="button" class="st-nav on" data-st="home">' + ic('home', 16) + 'หน้าแรก</button><button type="button" class="st-nav" data-st="all">' + ic('folder', 16) + 'โปรเจกต์ของฉัน</button>' +
+      '<button type="button" class="st-nav st-openf">' + ic('upload', 16) + 'เปิดไฟล์ .moeboq</button><button type="button" class="st-nav st-sample">' + ic('home', 16) + 'ลองบ้านตัวอย่าง</button>' +
+      '<p class="st-count"></p><input type="file" class="st-file" accept=".moeboq,.json,application/json" hidden></aside>' +
+    '<main class="st-main"><p class="st-note" role="status" hidden></p><section class="st-sec st-tpl"><h2>เริ่มโปรเจกต์ใหม่</h2><div class="st-grid t5">' +
+      TPLS.map(function(t, i){ return '<button type="button" class="st-card" data-tpl="' + i + '"><img src="../assets/' + t[3] + '" alt="" loading="lazy"><span class="t"><b>' + t[1] + '</b><small>' + t[2] + '</small></span></button>'; }).join('') +
+      '<button type="button" class="st-card st-openf st-of">' + ic('upload', 28) + '<b>เปิดไฟล์</b><small>.moeboq จากเครื่อง</small></button></div></section>' +
+    '<section class="st-sec"><h2 class="st-rh">โปรเจกต์ล่าสุด</h2><div class="st-grid t4 st-recent"></div></section></main></div>';
+  document.body.appendChild(st);
+  var view = 'home';
+  function renderStart(){
+    var l = PJ.list(), box = st.querySelector('.st-recent');
+    st.querySelector('.st-count').textContent = 'บันทึกในเบราว์เซอร์นี้ · ' + l.length + ' โปรเจกต์';
+    st.querySelector('.st-tpl').hidden = view === 'all'; st.querySelector('.st-rh').textContent = view === 'all' ? 'โปรเจกต์ของฉัน (' + l.length + ')' : 'โปรเจกต์ล่าสุด';
+    st.querySelectorAll('[data-st]').forEach(function(b){ b.classList.toggle('on', b.dataset.st === view); });
+    var shown = view === 'all' ? l : l.slice(0, 8);
+    box.innerHTML = shown.length ? shown.map(function(p){ return '<div class="st-card st-p" data-id="' + p.id + '"><button type="button" class="st-open" data-open="' + p.id + '">' +
+      (p.thumb ? '<img src="' + p.thumb + '" alt="">' : '<span class="st-ph">' + ic('home', 34) + '</span>') + '<span class="t"><b>' + esc(p.name) + '</b><small>' + ago(p.updated) + (p.total ? ' · ' + esc(p.total) : '') + '</small></span></button>' +
+      '<span class="st-acts"><button type="button" title="เปลี่ยนชื่อ" data-ren="' + p.id + '">' + ic('pen', 15) + '</button><button type="button" title="บันทึกเป็นไฟล์" data-dl="' + p.id + '">' + ic('download', 15) + '</button><button type="button" title="ลบ" data-del="' + p.id + '">' + ic('trash', 15) + '</button></span></div>'; }).join('')
+      : '<p class="st-empty">ยังไม่มีโปรเจกต์ที่บันทึกไว้ · เริ่มจากเทมเพลตด้านบน หรือเปิดไฟล์ .moeboq</p>';
+    st.querySelector('.st-close').hidden = !PJ.cur;
+  }
+  function showStart(){ if (PJ.cur) PJ.save(); view = 'home'; renderStart(); st.hidden = false; document.documentElement.classList.add('st-on'); }
+  function hideStart(){ st.hidden = true; document.documentElement.classList.remove('st-on'); }
+  var openNPWith = function(tpl, floors){ openNP(); var r = npf.querySelector('[name=tpl][value="' + tpl + '"]'); if (r) r.checked = true; npf.querySelector('[name=fl]').value = String(floors || 1); if (tpl !== 'blank') { npf.querySelector('[name=xs]').value = '4 4 3.5'; npf.querySelector('[name=ys]').value = '4 4'; } syncNP(); };
+  st.addEventListener('click', function(e){
+    var t = e.target.closest('button'); if (!t) return;
+    if (t.classList.contains('st-new')) return openNPWith('blank', 1);
+    if (t.dataset.tpl) { var T = TPLS[+t.dataset.tpl]; return openNPWith(T[0], T[4]); }
+    if (t.classList.contains('st-openf')) return st.querySelector('.st-file').click();
+    if (t.classList.contains('st-sample')) { window.MOE_newProject({ xs: [4, 4, 3.5], ys: [4, 4], floors: 1, h: 3, tpl: 'sample' }); PJ.create('บ้านตัวอย่าง'); show('plan'); return; }
+    if (t.classList.contains('st-close')) return hideStart();
+    if (t.dataset.st) { view = t.dataset.st; return renderStart(); }
+    if (t.dataset.open) return PJ.open(t.dataset.open);
+    if (t.dataset.dl) return PJ.download(t.dataset.dl);
+    if (t.dataset.ren) { var it = PJ.list().filter(function(x){ return x.id === t.dataset.ren; })[0]; var nm = window.prompt('ชื่อโปรเจกต์ใหม่', it ? it.name : ''); if (nm && nm.trim()) PJ.rename(t.dataset.ren, nm.trim().slice(0, 60)); return; }
+    if (t.dataset.del) { var it2 = PJ.list().filter(function(x){ return x.id === t.dataset.del; })[0]; if (window.confirm('ลบโปรเจกต์ "' + (it2 ? it2.name : '') + '" ออกจากเบราว์เซอร์นี้? ลบแล้วกู้คืนไม่ได้')) PJ.remove(t.dataset.del); return; }
+  });
+  st.querySelector('.st-file').addEventListener('change', function(e){ var f = e.target.files && e.target.files[0]; if (f) PJ.importFile(f); e.target.value = ''; });
+  app.addEventListener('click', function(e){ if (e.target.closest('.a-home')) showStart(); if (e.target.closest('.a-dl')) { if (!PJ.cur) PJ.create(q('.pname').textContent || 'โปรเจกต์'); PJ.download(PJ.cur.id); } });
+  window.addEventListener('beforeunload', function(){ if (PJ.cur) { clearTimeout(PJ.t); PJ.save(); } });
+  showStart();
 
   // first-visit tip
   var tip = 0; try { tip = +localStorage.getItem('moe-app-tip'); } catch (e) {}
